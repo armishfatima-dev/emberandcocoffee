@@ -1,0 +1,174 @@
+/* ============================================================
+   NAVBAR.css — Navigation Bar Styles
+
+   LAYOUT: Logo (left) | Nav Links (center) | CTA (right)
+   Uses: display: flex; justify-content: space-between;
+
+   KEY CONCEPTS:
+   - position: fixed = stays at top while scrolling
+   - backdrop-filter: blur() = frosted-glass effect
+   - .navbar--scrolled = JS-added modifier for background
+   ============================================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  /* Flexbox: 3-part horizontal layout */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: var(--navbar-height);
+  padding: 0 var(--space-3);
+  background: transparent;
+
+  transition:
+    background var(--transition-base),
+    backdrop-filter var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* Scrolled state — frosted glass background */
+.navbar--scrolled {
+  background: rgba(28, 25, 23, 0.92);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* ── Logo ─────────────────────────────────────────────── */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.navbar__logo-icon {
+  color: var(--color-primary-400);
+}
+
+.navbar__logo-text {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-50);
+  letter-spacing: -0.5px;
+}
+
+/* ── Nav Links (center) ───────────────────────────────── */
+.navbar__links {
+  /* display: flex + gap = evenly spaced horizontal links */
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.navbar__link {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-400);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+.navbar__link:hover {
+  color: var(--color-primary-300);
+}
+
+/* ── CTA Button ("Book Now") ──────────────────────────── */
+.navbar__cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 24px;
+  background: var(--color-primary-500);
+  color: #fff;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  transition:
+    background var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(212, 131, 46, 0.25);
+}
+
+.navbar__cta:hover {
+  background: var(--color-primary-600);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(212, 131, 46, 0.35);
+}
+
+/* ── Hamburger Toggle (hidden on desktop) ─────────────── */
+.navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  color: var(--color-neutral-50);
+}
+
+/* ── Mobile Overlay Menu ──────────────────────────────── */
+.navbar__mobile {
+  position: fixed;
+  inset: 0;  /* top/right/bottom/left all 0 */
+  z-index: 999;
+  display: flex;
+  flex-direction: column;  /* Stack links vertically */
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  background: rgba(28, 25, 23, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar__mobile-link {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-200);
+  transition: color var(--transition-fast);
+}
+
+.navbar__mobile-link:hover {
+  color: var(--color-primary-300);
+}
+
+.navbar__mobile-cta {
+  margin-top: var(--space-2);
+  padding: 14px 32px;
+  background: var(--color-primary-500);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.navbar__mobile-cta:hover {
+  background: var(--color-primary-600);
+}
+
+/* ── Responsive: hide desktop links, show hamburger ──── */
+@media (max-width: 768px) {
+  .navbar__links { display: none; }
+  .navbar__cta   { display: none; }
+  .navbar__toggle { display: flex; }
+}

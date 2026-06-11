@@ -1,0 +1,20 @@
+/* ============================================================
+   INDEX.css — Master Import File
+
+   Single entry point for all CSS. Files imported in
+   dependency order: tokens first, then base, then components.
+   ============================================================ */
+
+/* 1. Design tokens (other files use these variables) */
+@import './styles/variables.css';
+
+/* 2. Global reset & base element styles */
+@import './styles/base.css';
+
+/* 3. Component styles — one file per section */
+@import './styles/navbar.css';
+@import './styles/hero.css';
+@import './styles/services.css';
+@import './styles/about.css';
+@import './styles/testimonials.css';
+@import './styles/footer.css';

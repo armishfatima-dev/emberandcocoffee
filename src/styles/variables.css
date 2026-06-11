@@ -1,0 +1,120 @@
+/* ============================================================
+   VARIABLES.css — Design Tokens & Custom Properties
+
+   This file defines every visual "token" used across the site.
+   Keeping values here (instead of hard-coding them in components)
+   makes it trivial to rebrand or adjust spacing/colors in one place.
+
+   HOW TO READ:
+   - --color-*  →  Colors organized by role (primary, neutral)
+   - --font-*   →  Font families and sizes
+   - --space-*  →  Spacing scale (8px base grid)
+   - --radius-* →  Border radius sizes
+   - --shadow-* →  Box shadow depths
+   - --transition-* → Timing for hover/focus effects
+   ============================================================ */
+
+:root {
+  /* ── Color Palette ──────────────────────────────────────── */
+
+  /*
+   * PRIMARY — Warm amber/gold.
+   * Used for: CTA buttons, highlights, accent borders.
+   * 50 = lightest tint, 900 = darkest shade.
+   */
+  --color-primary-50:  #fdf8f0;
+  --color-primary-100: #f9ecda;
+  --color-primary-200: #f2d5b0;
+  --color-primary-300: #e8b87a;
+  --color-primary-400: #de9a4a;
+  --color-primary-500: #d4832e;   /* Main primary */
+  --color-primary-600: #b86a22;
+  --color-primary-700: #96511d;
+  --color-primary-800: #7a411c;
+  --color-primary-900: #65371c;
+
+  /*
+   * NEUTRAL — Charcoal / near-black + warm grays.
+   * Used for: dark section backgrounds, body text, borders.
+   * 50 = near-white, 900 = near-black.
+   */
+  --color-neutral-50:  #fafaf9;
+  --color-neutral-100: #f5f5f4;
+  --color-neutral-200: #e7e5e4;
+  --color-neutral-300: #d6d3d1;
+  --color-neutral-400: #a8a29e;
+  --color-neutral-500: #78716c;
+  --color-neutral-600: #57534e;
+  --color-neutral-700: #44403c;
+  --color-neutral-800: #292524;
+  --color-neutral-900: #1c1917;   /* Deepest charcoal */
+
+  /* ── Typography ─────────────────────────────────────────── */
+
+  /*
+   * DISPLAY — Serif font for headings. The "expensive" look.
+   * BODY    — Sans-serif for readable paragraph text.
+   */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Size scale — clamp() scales fluidly between breakpoints */
+  --font-size-xs:   0.75rem;    /* 12px — labels, captions */
+  --font-size-sm:   0.875rem;   /* 14px — small body, nav links */
+  --font-size-base: 1rem;       /* 16px — default body */
+  --font-size-md:   1.125rem;   /* 18px — large body, quotes */
+  --font-size-lg:   1.5rem;     /* 24px — card titles */
+  --font-size-xl:   clamp(2rem, 4vw, 3rem);     /* 32-48px — section headings */
+  --font-size-2xl:  clamp(2.5rem, 6vw, 4.5rem); /* 40-72px — hero headline */
+
+  /* Font weights */
+  --font-weight-light:    300;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Line heights */
+  --line-height-tight:   1.15;  /* Headings */
+  --line-height-normal:  1.6;   /* Body text */
+  --line-height-relaxed: 1.8;   /* Long-form / quotes */
+
+  /* ── Spacing Scale (8px grid) ──────────────────────────── */
+
+  /*
+   * Every value is a multiple of 8px for visual rhythm.
+   * --space-1 = 8px, --space-2 = 16px, etc.
+   */
+  --space-1:  0.5rem;   /* 8px  */
+  --space-2:  1rem;     /* 16px */
+  --space-3:  1.5rem;   /* 24px */
+  --space-4:  2rem;     /* 32px */
+  --space-5:  2.5rem;   /* 40px */
+  --space-6:  3rem;     /* 48px */
+  --space-8:  4rem;     /* 64px */
+  --space-10: 5rem;     /* 80px */
+  --space-12: 6rem;     /* 96px */
+
+  /* ── Border Radius ─────────────────────────────────────── */
+  --radius-sm:   6px;    /* Small: tags, inputs */
+  --radius-md:   10px;   /* Medium: cards, buttons */
+  --radius-lg:   16px;   /* Large: feature cards */
+  --radius-xl:   24px;   /* Extra large: modals */
+  --radius-full: 9999px; /* Pills, avatars */
+
+  /* ── Shadows ───────────────────────────────────────────── */
+  --shadow-sm:   0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-md:   0 4px 12px rgba(28, 25, 23, 0.08);
+  --shadow-lg:   0 12px 32px rgba(28, 25, 23, 0.12);
+  --shadow-xl:   0 24px 48px rgba(28, 25, 23, 0.16);
+
+  /* ── Transitions ───────────────────────────────────────── */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Layout ────────────────────────────────────────────── */
+  --max-width: 1200px;       /* Max content width */
+  --navbar-height: 72px;     /* Fixed navbar height */
+}

@@ -1,0 +1,133 @@
+/* ============================================================
+   SERVICES.css — 3-Card Features/Services Grid
+
+   LAYOUT: 3 equal columns using CSS Grid
+   grid-template-columns: repeat(3, 1fr);
+
+   KEY CONCEPTS:
+   - CSS Grid is perfect for card layouts
+   - 1fr = "1 fraction" — equal column width
+   - Hover uses transform + box-shadow transitions for depth
+   ============================================================ */
+
+.services {
+  padding: var(--space-12) var(--space-3);
+  background: var(--color-neutral-50);
+}
+
+.services__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Section header */
+.services__header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.services__label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-primary-600);
+  margin-bottom: var(--space-2);
+}
+
+.services__title {
+  font-size: var(--font-size-xl);
+  letter-spacing: -0.5px;
+}
+
+/* ── Card Grid ────────────────────────────────────────── */
+/*
+ * repeat(3, 1fr) = 3 equal columns
+ * gap = 32px between cards
+ */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+/* Individual card */
+.services__card {
+  position: relative;
+  padding: var(--space-5) var(--space-4);
+  background: #fff;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  text-align: center;
+
+  /* transition: which properties animate + how fast */
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+/*
+ * HOVER: translateY(-8px) lifts card UP
+ * Deeper shadow = "floating" illusion
+ * Gold border = accent highlight
+ */
+.services__card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-primary-300);
+}
+
+/* Card icon container */
+.services__card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-50);
+  color: var(--color-primary-600);
+  transition:
+    background var(--transition-base),
+    color var(--transition-base);
+}
+
+/* On hover: icon fills with gold, turns white */
+.services__card:hover .services__card-icon {
+  background: var(--color-primary-500);
+  color: #fff;
+}
+
+.services__card-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.3px;
+}
+
+.services__card-desc {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-neutral-500);
+}
+
+/* ── Responsive: Tablet → 2 columns ──────────────────── */
+@media (max-width: 900px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Responsive: Mobile → 1 column ────────────────────── */
+@media (max-width: 580px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}

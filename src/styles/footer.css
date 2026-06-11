@@ -1,0 +1,205 @@
+/* ============================================================
+   FOOTER.css — 4-Column Footer
+
+   LAYOUT: Brand | Quick Links | Contact (+WhatsApp) | Social
+   grid-template-columns: repeat(4, 1fr);
+
+   KEY CONCEPTS:
+   - CSS Grid creates the 4-column layout
+   - On mobile, collapses to 1 column
+   - WhatsApp link uses wa.me protocol for direct chat
+   ============================================================ */
+
+.footer {
+  background: var(--color-neutral-900);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: var(--space-6) var(--space-3) var(--space-4);
+  color: var(--color-neutral-100);
+}
+
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* 4-column grid */
+.footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-5);
+}
+
+/* ── Column 1: Brand Bio ──────────────────────────────── */
+.footer__brand { max-width: 280px; }
+
+.footer__brand-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.footer__brand-icon { color: var(--color-primary-400); }
+
+.footer__brand-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-50);
+}
+
+.footer__brand-desc {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-neutral-500);
+}
+
+/* ── Shared column heading ────────────────────────────── */
+.footer__heading {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-300);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: var(--space-2);
+}
+
+/* ── Column 2: Quick Links ────────────────────────────── */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__link {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-500);
+  transition: color var(--transition-fast);
+}
+
+.footer__link:hover { color: var(--color-primary-400); }
+
+/* ── Column 3: Contact Details ────────────────────────── */
+.footer__contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer__contact-icon {
+  color: var(--color-primary-400);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer__contact-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-400);
+  line-height: 1.6;
+}
+
+/* WhatsApp link — wa.me deep-link opens chat directly */
+.footer__whatsapp {
+  color: #25D366;
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-fast);
+}
+
+.footer__whatsapp:hover { color: #128C7E; }
+
+/* ── Column 4: Social Media Icons ─────────────────────── */
+.footer__social-list {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-neutral-400);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.footer__social-link:hover {
+  background: rgba(222, 154, 74, 0.1);
+  border-color: var(--color-primary-400);
+  color: var(--color-primary-400);
+}
+
+/* Hours (inside social column) */
+.footer__hours-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.footer__hours-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-400);
+  line-height: 1.6;
+}
+
+/* ── Bottom Bar ───────────────────────────────────────── */
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.footer__copyright {
+  font-size: 0.8125rem;
+  color: var(--color-neutral-600);
+}
+
+.footer__legal {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.footer__legal-link {
+  font-size: 0.8125rem;
+  color: var(--color-neutral-600);
+  transition: color var(--transition-fast);
+}
+
+.footer__legal-link:hover { color: var(--color-neutral-400); }
+
+/* ── Responsive: Tablet → 2 columns ──────────────────── */
+@media (max-width: 900px) {
+  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Responsive: Mobile → 1 column ────────────────────── */
+@media (max-width: 580px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

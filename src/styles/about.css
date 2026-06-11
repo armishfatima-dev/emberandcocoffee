@@ -1,0 +1,136 @@
+/* ============================================================
+   ABOUT.css — Two-Column Brand Story Section
+
+   LAYOUT: Image (left) | Text (right)
+   grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+
+   KEY CONCEPTS:
+   - CSS Grid with auto-fit makes columns responsive automatically
+   - aspect-ratio: 4/5 keeps image proportional
+   - position: relative + absolute = overlay badge positioning
+   ============================================================ */
+
+.about {
+  padding: var(--space-12) var(--space-3);
+  background: var(--color-neutral-50);
+}
+
+.about__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+
+  /* auto-fit + minmax: auto-collapses to 1 column when < 960px */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: var(--space-8);
+  align-items: center;
+}
+
+/* ── Image Side ───────────────────────────────────────── */
+.about__image-wrapper {
+  position: relative;   /* Context for overlay badge */
+  border-radius: var(--radius-lg);
+  overflow: hidden;     /* Clip image to rounded corners */
+  aspect-ratio: 4 / 5;  /* Tall portrait ratio */
+}
+
+.about__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;    /* Crop to fill, keep ratio */
+}
+
+/* Bottom gradient overlay for badge readability */
+.about__image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(28, 25, 23, 0.4), transparent);
+  pointer-events: none;
+}
+
+/* "Since 2018" glassmorphism badge */
+.about__image-badge {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ── Text Side ────────────────────────────────────────── */
+.about__label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-primary-600);
+  margin-bottom: var(--space-2);
+}
+
+.about__title {
+  font-size: var(--font-size-xl);
+  letter-spacing: -0.5px;
+  margin-bottom: var(--space-3);
+}
+
+.about__text {
+  font-size: 1rem;
+  line-height: var(--line-height-relaxed);
+  color: var(--color-neutral-600);
+  margin-bottom: var(--space-3);
+}
+
+/* 2x2 feature grid (nested CSS Grid) */
+.about__features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.about__feature {
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-100);
+  border: 1px solid var(--color-neutral-200);
+}
+
+.about__feature-icon {
+  font-size: 1.125rem;
+  color: var(--color-primary-500);
+  margin-bottom: 6px;
+}
+
+.about__feature-title {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+  margin-bottom: 4px;
+}
+
+.about__feature-desc {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-neutral-500);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .about__features {
+    grid-template-columns: 1fr;
+  }
+}

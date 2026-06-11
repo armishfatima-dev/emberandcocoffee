@@ -1,0 +1,170 @@
+/* ============================================================
+   TESTIMONIALS.css — Customer Review Slider
+
+   LAYOUT: Single card shown at a time, swapped via React state
+   Navigation: [←] dots [→]
+
+   KEY CONCEPTS:
+   - Friction-animated transitions handle the swap
+   - Active dot expands wider using width transition
+   - Flexbox aligns navigation controls horizontally
+   ============================================================ */
+
+.testimonials {
+  padding: var(--space-12) var(--space-3);
+  background: var(--color-neutral-100);
+}
+
+.testimonials__inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.testimonials__header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.testimonials__label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--color-primary-600);
+  margin-bottom: var(--space-2);
+}
+
+.testimonials__title {
+  font-size: var(--font-size-xl);
+  letter-spacing: -0.5px;
+}
+
+/* Review card */
+.testimonials__card {
+  position: relative;
+  padding: var(--space-5) var(--space-4);
+  background: #fff;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.testimonials__quote-icon {
+  position: absolute;
+  top: var(--space-3);
+  left: 28px;
+  color: var(--color-primary-200);
+}
+
+/* Star rating */
+.testimonials__stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary-400);
+}
+
+/* Quote text — serif italic for premium feel */
+.testimonials__quote {
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  font-style: italic;
+  line-height: var(--line-height-relaxed);
+  color: var(--color-neutral-700);
+  margin-bottom: var(--space-4);
+}
+
+/* Reviewer info */
+.testimonials__reviewer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.testimonials__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-700);
+  flex-shrink: 0;
+}
+
+.testimonials__name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-800);
+}
+
+.testimonials__role {
+  font-size: 0.8125rem;
+  color: var(--color-neutral-500);
+}
+
+/* Navigation: [prev] dots [next] */
+.testimonials__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.testimonials__arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-neutral-200);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-neutral-600);
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.testimonials__arrow:hover {
+  border-color: var(--color-primary-400);
+  color: var(--color-primary-600);
+}
+
+.testimonials__dots {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* Dots: small circle vs wide pill */
+.testimonials__dot {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-300);
+  border: none;
+  cursor: pointer;
+  transition:
+    width var(--transition-base),
+    background var(--transition-base);
+}
+
+.testimonials__dot--inactive { width: 8px; }
+
+/* Active dot: wider pill shape */
+.testimonials__dot--active {
+  width: 28px;
+  background: var(--color-primary-500);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .testimonials__card { padding: var(--space-4) var(--space-3); }
+  .testimonials__quote { font-size: 1rem; }
+}
